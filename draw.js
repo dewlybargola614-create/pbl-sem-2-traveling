@@ -24,6 +24,8 @@ const LOST={wal1:['wallet','brown wallet','棕色皮夾'],wal2:['wallet','black 
 
 const DR={
 passport(s){PIC('img/changi.jpg',0,0,1600,1200,0,.5,.3);x.fillStyle='rgba(9,20,36,.5)';x.fillRect(0,0,1600,1200);
+ // class tag, outside the passport
+ if(s.cls){const m=s.cls.split('/').map(v=>v.trim()),t=m.length===2&&m[1]?`Class ${m[0]}  ·  No. ${m[1]}`:'Class '+s.cls;x.font='600 25px Inter,'+CH;const w=x.measureText(t).width+36;R(1482-w,6,w,40,'#fff',8);T(t,1482-w/2,35,25,{w:600,a:'center'})}
  // passport spread
  R(118,52,1364,706,'#7a1f2b',26,50);R(134,66,1332,678,'#f7f3ea',18);G(740,66,60,678,'rgba(90,70,50,0)','rgba(90,70,50,.22)',1);G(800,66,60,678,'rgba(90,70,50,.22)','rgba(90,70,50,0)',1);
  x.save();x.beginPath();x.roundRect(134,66,1332,678,18);x.clip();x.strokeStyle='rgba(122,31,43,.075)';x.lineWidth=2;for(let i=0;i<34;i++){x.beginPath();for(let X=134;X<=1466;X+=14)x.lineTo(X,70+i*21+Math.sin(X/62+i*.45)*11);x.stroke()}x.restore();
@@ -33,11 +35,11 @@ passport(s){PIC('img/changi.jpg',0,0,1600,1200,0,.5,.3);x.fillStyle='rgba(9,20,3
  const av=img(`av/${s.face==null||s.face===''||s.face==='photo'?12:s.face}${s.gl==='Yes'?'g':''}.svg`);if(av.complete&&av.naturalWidth)x.drawImage(av,166,172,258,258);
  x.fillStyle='#fff';x.strokeStyle='#8fa0b5';x.lineWidth=3;for(const k of[-1,1]){x.beginPath();x.moveTo(295,440);x.lineTo(295+k*44,400);x.lineTo(295+k*58,436);x.lineTo(295+k*24,464);x.closePath();x.fill();x.stroke()}x.restore();}
  const F=(l,v,X,Y,m=330)=>{T(l,X,Y,17,{c:'#8a7660',w:600});T(v,X,Y+34,30,{w:600,c:'#241d18',max:m})};
- F('Name',E(s.name),444,194);F('Nationality','Taiwan',444,272);F('Class / No.',E(s.cls),444,350);const dep=D(s.date);F('Date of issue',dep?fd(add(dep,-30)):'—',444,428);
+ F('Name',E(s.name),444,194);F('Nationality','Taiwan',444,272);F('Passport no.','WT '+(3104270+[...(s.name||'')].reduce((n,k)=>(n*31+k.charCodeAt(0))%899999,0)),444,350);const dep=D(s.date);F('Date of issue',dep?fd(add(dep,-30)):'—',444,428);
  T('Signature',176,530,17,{c:'#8a7660',w:600});T(s.name||'',190,584,56,{f:'Caveat',w:700,c:'#233a7a',max:300});L(176,592,500,592,'#b8a78f',2);
  T(('WT<TWN<'+(s.name||'').toUpperCase().replace(/[^A-Z]/g,'<')+'<'.repeat(40)).slice(0,30),176,664,28,{f:'Courier',w:700,c:'#4a3d33',max:584});T(('WORLDTOUR<2027<'+'<'.repeat(40)).slice(0,30),176,704,28,{f:'Courier',w:700,c:'#4a3d33',max:584});
  T('ENTRY STAMPS',842,128,34,{f:'Barlow',w:700,c:'#7a1f2b',ls:3});L(842,146,1424,146,'#7a1f2b',2);
- if(dep){x.save();x.translate(1010,300);x.rotate(-.13);x.globalAlpha=.86;x.strokeStyle='#1f5c9a';x.lineWidth=7;x.beginPath();x.roundRect(-150,-104,300,208,26);x.stroke();x.lineWidth=2.5;x.beginPath();x.roundRect(-138,-92,276,184,18);x.stroke();T('SINGAPORE',0,-44,40,{f:'Barlow',w:700,c:'#1f5c9a',a:'center',ls:3});T(fd(dep).toUpperCase().replace(',',''),0,14,42,{f:'Courier',w:700,c:'#b3262e',a:'center'});T('ARRIVAL · CHANGI',0,62,28,{f:'Barlow',w:700,c:'#1f5c9a',a:'center',ls:1});x.restore()}
+ if(dep){x.save();x.translate(1010,300);x.rotate(-.13);x.globalAlpha=.86;x.strokeStyle='#1f5c9a';x.lineWidth=7;x.beginPath();x.roundRect(-150,-104,300,208,26);x.stroke();x.lineWidth=2.5;x.beginPath();x.roundRect(-138,-92,276,184,18);x.stroke();T('SINGAPORE',0,-44,40,{f:'Barlow',w:700,c:'#1f5c9a',a:'center',ls:3});T(fd(dep).toUpperCase().replace(',',''),0,14,42,{f:'Courier',w:700,c:'#b3262e',a:'center',max:246});T('ARRIVAL · CHANGI',0,62,28,{f:'Barlow',w:700,c:'#1f5c9a',a:'center',ls:1});x.restore()}
  ['THAILAND','MALAYSIA','VIETNAM','USA','PHILIPPINES'].forEach((n,i)=>{const X=[1310,930,1120,1310,1310][i],Y=[236,580,580,408,580][i];x.save();x.strokeStyle='#cbbda6';x.lineWidth=2.5;x.setLineDash([7,7]);x.beginPath();x.arc(X,Y,70,0,7);x.stroke();x.restore();T(n,X,Y+7,22,{f:'Barlow',w:700,c:'#b3a289',a:'center',ls:1})});
  // boarding pass
  const Y=716;R(60,Y,1480,428,'#fff',22,46);x.fillStyle='#12355b';x.beginPath();x.roundRect(60,Y,1480,82,[22,22,0,0]);x.fill();
