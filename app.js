@@ -19,19 +19,21 @@ const NM={bb:'Bukit Bintang Station',rc:'Raja Chulan Station',pt:'the Petronas T
 const PZ={bb:'武吉免登站',rc:'拉惹朱蘭站',pt:'雙子星塔',pv:'柏威年購物中心',ja:'亞羅街夜市',aq:'水族館',ht:'飯店'};
 let KL=null,cur='passport',only=false;const S={passport:{gl:'No'},hotel:{fac:[]},map:{},menu:{c:COLS[0]},shop:{c:COLS[2],pc:'#c1272d'},lost:{c:'#c4161c',rw:'No'}};
 function redraw(){x.clearRect(0,0,1600,1200);x.fillStyle='#fff';x.fillRect(0,0,1600,1200);DR[cur](S[cur]);$('ph').textContent=DEF[cur].say(S[cur])}
-window.redraw=redraw;
+window.redraw=redraw;window.onPassportPhoto=c=>{const s=S.passport;s.photo=c;s.thumb=c.toDataURL('image/jpeg',.8);s.face='photo';form();redraw()};
 const opt=v=>Array.isArray(v)?v:[v,v];
 function form(){const f=$('f'),s=S[cur],y=scrollY;f.innerHTML='';
  const sel=(k,L,ph,again)=>{const c=el(`<select id="i_${k}" aria-label="${ph}"><option value="">${ph}</option></select>`);L.map(opt).forEach(a=>c.add(new Option(a[1],a[0])));if(s[k]&&![...c.options].some(o=>o.value===String(s[k])))s[k]='';c.value=s[k]||'';c.onchange=()=>{s[k]=c.value;if(again)form();redraw()};return c};
  const pics=(k,L,src)=>{const w=el('<div class="pics"></div>');L.forEach(a=>{const b=el(`<button type="button"><img src="${src(a[0])}" alt="">${a[1]?`<em>${a[1]}<br>${a[2]}</em>`:''}</button>`);if(String(s[k])===String(a[0]))b.className='on';b.onclick=()=>{s[k]=a[0];form();redraw()};w.append(b)});return w};
  const pair=(k,L,pr)=>{const w=el('<div class="two"></div>'),used=['f1','f2','f3','d1','d2','s1','s2','s3'].filter(q=>q!==k).map(q=>s[q]);w.append(sel(k,L.filter(a=>!used.includes(a[0])),'Choose 選一個',1),sel(k+'p',pr,'Price 價格'));return w};
- for(const[k,en,zh,ty,o]of DEF[cur].F){if(k==='amt'&&s.rw!=='Yes')continue;if(k==='size'&&![s.s1,s.s2,s.s3].includes('tee'))continue;if(k==='det'&&!s.it)continue;if(k==='star'&&!s.f1)continue;
+ for(const[k,en,zh,ty,o]of DEF[cur].F){if(k==='gl'&&s.face==='photo')continue;if(k==='amt'&&s.rw!=='Yes')continue;if(k==='size'&&![s.s1,s.s2,s.s3].includes('tee'))continue;if(k==='det'&&!s.it)continue;if(k==='star'&&!s.f1)continue;
   f.append(el(`<label for="i_${k}">${en}<span>${zh}</span></label>`));
   if(ty==='text'||ty==='date'){const i=el(`<input id="i_${k}" ${ty==='date'?'type="date"':`maxlength="${o}" autocomplete="off" autocorrect="off" spellcheck="false"`}>`);i.value=s[k]||'';i.oninput=()=>{s[k]=i.value;redraw()};f.append(i)}
   if(ty==='sel')f.append(sel(k,o,'Choose 選一個',k==='from'));if(ty==='room')f.append(sel(k,roomsOf(s.pic,s.g).map(r=>[r[0],r[0]+' '+r[1]]),'Choose 選一個'));if(ty==='gate')f.append(sel(k,s.from==='KHH'?['23','27','31','35']:['A5','B7','C3','D8'],'Choose 選一個'));
   if(ty==='chip'||ty==='multi'){const w=el('<div class="chips"></div>');o.forEach(v=>{const b=el(`<button type="button">${v}</button>`),on=ty==='multi'?s[k].includes(v):s[k]===v;if(on)b.className='on';b.onclick=()=>{if(ty==='multi'){s[k]=on?s[k].filter(q=>q!==v):s[k].length<3?[...s[k],v]:s[k]}else s[k]=v;form();redraw()};w.append(b)});f.append(w)}
   if(ty==='col'||ty==='ink'){const w=el('<div class="chips sw"></div>');(ty==='ink'?['#c1272d','#12355b','#1f5a43','#1a1a1a','#d9730d','#7a3f8c']:COLS).forEach(v=>{const b=el(`<button type="button" aria-label="color" style="background:${v}"></button>`);if(s[k]===v)b.className='on';b.onclick=()=>{s[k]=v;form();redraw()};w.append(b)});f.append(w)}
-  if(ty==='pics')f.append(pics(k,o,v=>`img/${v}.jpg`));if(ty==='face')f.append(pics(k,[...Array(16).keys()].map(i=>[i]),v=>`av/${v}${s.gl==='Yes'?'g':''}.svg`));
+  if(ty==='pics')f.append(pics(k,o,v=>`img/${v}.jpg`));if(ty==='face'){if(s.photo){const w=el(`<div class="mine"><button type="button" class="ph ${s.face==='photo'?'on':''}" aria-label="My photo"><img src="${s.thumb}" alt="My photo"></button><button type="button" class="shoot" style="margin:0">Take a new photo<br>重新拍照</button></div>`);w.querySelector('.ph').onclick=()=>{s.face='photo';form();redraw()};w.querySelector('.shoot').onclick=openCam;f.append(w)}
+   else{const b=el('<button type="button" class="shoot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Take my passport photo<br>拍護照大頭照</span></button>');b.onclick=openCam;f.append(b)}
+   f.append(el('<div class="or">or choose a drawing 或選一個插圖</div>'));f.append(pics(k,[...Array(16).keys()].map(i=>[i]),v=>`av/${v}${s.gl==='Yes'?'g':''}.svg`))}
   if(ty==='food')f.append(pair(k,Object.entries(FOOD).map(([a,v])=>[a,v[1]+' '+v[2]]),(FOOD[s[k]]?.[4]||[]).map(p=>[p,num(p*1000)+' ₫'])));
   if(ty==='drink')f.append(pair(k,Object.entries(DRINK).map(([a,v])=>[a,v[1]+' '+v[2]]),(DRINK[s[k]]?.[3]||[]).map(p=>[p,num(p*1000)+' ₫'])));
   if(ty==='good')f.append(pair(k,Object.entries(GOODS).map(([a,v])=>[a,v[0]+' '+v[1]]),(GOODS[s[k]]?.[2]||[]).map(p=>[p,'$'+p])));

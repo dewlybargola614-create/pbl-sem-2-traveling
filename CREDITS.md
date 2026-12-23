@@ -36,3 +36,5 @@ Map data: © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/co
 Portraits: Lorelei by Lisa Wischofsky (CC0), via DiceBear
 
 Fonts: Inter, Be Vietnam Pro, Playfair Display, Barlow Condensed, Anton, Caveat, Courier Prime (SIL Open Font License)
+
+Background removal: MediaPipe Tasks Vision and Selfie Segmenter by Google (Apache 2.0). Photos are processed on the device and are not uploaded.
