@@ -22,3 +22,4 @@ input,select{width:100%;height:46px;font:400 17px BVP,"PingFang TC",sans-serif;c
 .cs h2{font-size:28px;line-height:1.3;margin:0 0 16px}.cs span{display:block;font-weight:400;font-size:.72em;color:#b9c6dc}.cs ul{margin:0 0 6px;padding-left:22px;font-size:19px;line-height:1.35}.cs li{margin-bottom:10px}.cs p{min-height:26px;font-size:17px;line-height:1.5;color:#ffdf8a;margin:10px 0 0}.cs .save{margin-top:14px}.cs .save:disabled{opacity:.45}
 .c2{display:block;width:100%;margin-top:10px;border:1.5px solid #8ea0bd;background:none;color:#fff;border-radius:8px;padding:12px;font:600 17px BVP,"PingFang TC",sans-serif;text-align:center;cursor:pointer}
 @media(max-width:760px){.cbox{grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px}.cv{height:min(56vh,560px)}.cs ul{font-size:16px}}
+.faces img{aspect-ratio:238/300}
