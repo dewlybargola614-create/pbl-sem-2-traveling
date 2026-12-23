@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Tour Maker</title>
+<style>
+@font-face{font-family:Nun;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/files/nunito-latin-700-normal.woff2)}
+@font-face{font-family:Nun;font-weight:900;src:url(https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/files/nunito-latin-900-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;font-family:Nun,"PingFang TC","Noto Sans TC",sans-serif;font-weight:700;background:#eef2f7;color:#1f2d47;-webkit-text-size-adjust:100%}
+nav{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;background:#fff;border-bottom:1px solid #d8dfea}
+nav button{flex:0 0 auto;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-size:17px;background:#e6ebf3;color:#1f2d47}
+nav button.on{background:var(--c);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr);gap:18px;padding:16px;max-width:1300px;margin:auto}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+canvas{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 4px 18px #1f2d4726}
+.left{position:sticky;top:12px;align-self:start}
+.phrase{background:#fff;border-radius:14px;padding:12px 16px;margin-top:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:19px;line-height:1.4}
+form{background:#fff;border-radius:14px;padding:6px 18px 18px}
+label.h{display:block;margin:16px 0 6px;font-size:18px}label.h small,.btn small{font-weight:700;opacity:.65;font-size:15px;margin-left:6px}
+input,select{width:100%;font:inherit;font-size:19px;padding:10px 12px;border:2px solid #c9d2e0;border-radius:10px;background:#fff;color:inherit}
+input:focus,select:focus{outline:3px solid #8db4f0}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{border:3px solid transparent;border-radius:12px;background:#eef2f7;font:inherit;font-size:16px;padding:8px 10px;min-width:56px;color:inherit}
+.row button span{display:block;font-size:30px;line-height:1.15}.row button.on{border-color:var(--c);background:#fff}
+.sw button{width:46px;height:46px;min-width:0;border-radius:50%;padding:0}.sw button.on{box-shadow:0 0 0 3px #fff inset;border-color:#1f2d47}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 122px;gap:8px;margin-bottom:8px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-size:18px;background:var(--c);color:#fff;white-space:nowrap}
+.big{width:100%;margin-top:22px;font-size:22px;padding:15px}
+#ov{position:fixed;inset:0;background:#0d1628e6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;color:#fff;font-size:22px;text-align:center}
+#ov img{max-width:min(92vw,900px);max-height:66vh;border-radius:12px;-webkit-touch-callout:default}#ov button{background:#fff;color:#1f2d47}
+</style></head><body>
+<nav id="nav"></nav>
+<main><div class="left"><canvas id="cv" width="1200" height="900"></canvas><div class="phrase"><div id="ph"></div><button class="btn" id="cp" type="button">Copy<small>複製</small></button></div></div><form id="f" onsubmit="return false"></form></main>
+<div id="ov"><div id="ovt">Press and hold the picture. Tap “Save to Photos.”<br>長按圖片，點「加入照片」</div><img id="im" alt="Your finished picture"><button class="btn" id="cl" type="button">Close<small>關閉</small></button></div>
+<script>
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),$=i=>document.getElementById(i);
+const COL=['#2563b8','#0f8a83','#2e8b4a','#d9641e','#c2354a','#7a4bb5','#c23d86','#33415c'];
+const FONT='Nun,"PingFang TC","Noto Sans TC",sans-serif',EM='"Apple Color Emoji","Noto Color Emoji",sans-serif';
+const t=(s,X,Y,z,c='#1f2d47',a='left',w=700,max)=>{x.font=`${w} ${z}px ${FONT}`;if(max)while(x.measureText(s).width>max&&z>16){z-=2;x.font=`${w} ${z}px ${FONT}`}x.fillStyle=c;x.textAlign=a;x.textBaseline='alphabetic';x.fillText(s,X,Y)};
+const e=(s,X,Y,z)=>{x.font=`${z}px ${EM}`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';x.fillText(s,X,Y)};
+const r=(X,Y,W,H,c,R=0,sh)=>{x.save();if(sh){x.shadowColor='#1f2d4733';x.shadowBlur=18;x.shadowOffsetY=5}x.fillStyle=c;x.beginPath();x.roundRect(X,Y,W,H,R);x.fill();x.restore()};
+const grad=(a,b,Y0=0,Y1=900)=>{const g=x.createLinearGradient(0,Y0,0,Y1);g.addColorStop(0,a);g.addColorStop(1,b);return g};
+const tint=(c,p)=>{const n=[1,3,5].map(i=>parseInt(c.substr(i,2),16));return`rgb(${n.map(v=>Math.round(v+(255-v)*p))})`};
+const B='_____';
+const FOOD=[['🍜','Noodles','麵'],['🥖','Sandwich','三明治'],['🥟','Spring rolls','春捲'],['🍚','Rice','飯'],['🍲','Soup','湯'],['🥗','Salad','沙拉']],DRINK=[['💧','Water','水'],['☕','Coffee','咖啡'],['🍵','Tea','茶'],['🥤','Juice','果汁'],['🥥','Coconut water','椰子水']];
+const SOUV=[['👕','T-shirt','T恤'],['🧢','Hat','帽子'],['🔑','Key chain','鑰匙圈'],['☕','Mug','馬克杯'],['🧸','Teddy bear','泰迪熊'],['🛍️','Tote bag','托特包']];
+const LOSTI=[['👛','wallet','錢包'],['📱','phone','手機'],['🎒','bag','包包'],['📘','passport','護照'],['🔑','room key','房卡'],['📷','camera','相機']];
+const PL=[['🏨','Hotel','飯店'],['🚉','Train station','火車站'],['🚏','Bus stop','公車站'],['🏙️','Twin Towers','雙子星塔'],['🍴','Restaurant','餐廳'],['🛍️','Shopping mall','購物中心']];
+const WHERE=[['🏖️','at the beach','海灘'],['✈️','at the airport','機場'],['🏨','at the hotel','飯店'],['🚌','on the bus','公車上'],['🍴','at the restaurant','餐廳']];
+const FACE=['👧','👦','🧒','👩‍🦱','🧑‍🦰','🐱','🐶','🐻','🐼','🦊','🐰','🐸'].map(v=>[v,'','']);
+const T={
+passport:{n:'Passport',zh:'護照',p:'Singapore',col:0,F:[['name','Name','名字','text'],['face','Your picture','你的圖片','pick',FACE],['seat','Seat','座位','sel',['window seat','aisle seat']],['c','Color','顏色','col']],
+ ph:s=>['Here you are.',s.seat==='aisle seat'?'Can I have an aisle seat, please?':'Can I have a window seat, please?'],
+ d(s,c){r(0,0,1200,900,tint(c,.8));x.strokeStyle=tint(c,.66);x.lineWidth=3;for(let i=0;i<13;i++){x.beginPath();for(let X=0;X<=1200;X+=20)x.lineTo(X,190+i*58+Math.sin(X/95+i*.6)*20);x.stroke()}
+ r(0,0,1200,150,c);e('🌏',100,78,84);t('PASSPORT',170,82,64,'#fff','left',900);t('My World Tour',172,124,32,'#ffffffd9');r(70,210,370,450,'#fff',18,1);r(95,235,320,400,tint(c,.7),10);s.face?e(s.face,255,440,230):t('?',255,490,170,tint(c,.35),'center',900);
+ [['Name',s.name||B],['From','Taiwan'],['Going to','Singapore'],['Seat',s.seat||B]].forEach(([a,b],i)=>{const y=250+i*112;t(a,500,y,30,c);t(b,500,y+52,50,'#1f2d47','left',900,620)});
+ r(0,730,1200,170,'#fff');e('✈️',600,815,84);t('TAIWAN',90,832,50,c,'left',900);t('SINGAPORE',1110,832,50,c,'right',900);x.setLineDash([16,14]);x.lineWidth=5;x.strokeStyle=tint(c,.4);for(const[a,b]of[[330,530],[670,770]]){x.beginPath();x.moveTo(a,816);x.lineTo(b,816);x.stroke()}x.setLineDash([])}},
+hotel:{n:'Hotel card',zh:'飯店訂房卡',p:'Thailand',col:1,F:[['hotel','Hotel name','飯店名稱','text'],['name','Guest name','住客名字','text'],['bf','Breakfast time','早餐時間','sel',['6:30','7:00','7:30','8:00']],['co','Check-out time','退房時間','sel',['10:00','11:00','12:00']],['view','View','風景','pick',[['🏖️','Beach','海灘'],['🌃','City','城市'],['🏔️','Mountain','山']]],['c','Color','顏色','col']],
+ ph:()=>['I have a reservation.','What time is breakfast?'],
+ d(s,c){r(0,0,1200,900,'#fff');const v=s.view||'🏖️';
+ if(v==='🌃'){r(0,0,1200,400,grad('#1b2350','#6a4a9c',0,400));for(let i=0;i<40;i++)r((i*313)%1200,(i*97)%170,4,4,'#fff',2);[120,210,90,260,170,230,130,280,150,200].forEach((h,i)=>{r(i*120+6,400-h,104,h,i%2?'#141a3d':'#222a5c');for(let a=0;a<3;a++)for(let b=0;b<h/40-1;b++)if((a+b+i)%3)r(i*120+22+a*28,418-h+b*36,14,18,'#ffd76a')})}
+ else if(v==='🏔️'){r(0,0,1200,400,grad('#8fd0f5','#e4f5fd',0,400));const m=(p,k)=>{x.fillStyle=k;x.beginPath();p.forEach(q=>x.lineTo(...q));x.fill()};m([[0,400],[260,110],[520,400]],'#5f8f86');m([[330,400],[660,60],[1000,400]],'#467a70');m([[800,400],[1040,150],[1200,330],[1200,400]],'#5f8f86');r(0,350,1200,50,'#3c7d49');for(let i=0;i<9;i++)e('🌲',70+i*135,335,84)}
+ else{r(0,0,1200,400,grad('#6ec6f2','#d9f3fb',0,300));e('☀️',1040,95,120);r(0,215,1200,90,'#27a5bd');r(0,300,1200,100,'#f3dba0');e('🌴',150,205,240);e('⛱️',860,300,130);e('⛵',560,215,80)}
+ r(60,330,1080,130,c,20,1);t(s.hotel||'_____ Hotel',600,412,62,'#fff','center',900,1020);t('Thailand',600,446,26,'#ffffffd9','center');
+ t('RESERVATION',90,540,34,c,'left',900);[['Guest',s.name||B],['Breakfast',s.bf||B],['Check-out',s.co||B]].forEach(([a,b],i)=>{t(a,90,615+i*95,34,'#65748f');t(b,330,617+i*95,52,'#1f2d47','left',900,400);r(90,638+i*95,640,3,'#e0e6ef')});
+ r(800,520,330,310,c,26,1);r(830,560,270,60,'#1f2d47',6);t('ROOM KEY',965,692,36,'#fff','center',900);t('208',965,790,96,'#fff','center',900)}},
+map:{n:'Map',zh:'地圖',p:'Malaysia',col:2,F:[['a','Top left','左上','place',PL],['b','Top right','右上','place',PL],['m','Bottom left','左下','place',PL],['g','Bottom right','右下','place',PL],['go','Where do you want to go?','你想去哪裡？','goto'],['c','Color','顏色','col']],
+ ph:s=>['Excuse me. How do I get to the '+(s.go?(s.go==='Twin Towers'?'Petronas Twin Towers':s.go.toLowerCase()):B)+'?'],
+ d(s,c){r(0,0,1200,900,'#dcefd9');r(0,0,1200,120,c);t('My Map of Kuala Lumpur',600,80,58,'#fff','center',900);
+ r(530,120,140,780,'#8f99a8');r(0,440,1200,140,'#8f99a8');x.strokeStyle='#fff';x.lineWidth=6;x.setLineDash([30,24]);for(const l of[[600,130,600,435],[600,590,600,900],[0,510,520,510],[680,510,1200,510]]){x.beginPath();x.moveTo(l[0],l[1]);x.lineTo(l[2],l[3]);x.stroke()}x.setLineDash([]);
+ [['a',40,150],['b',700,150],['m',40,610],['g',700,610]].forEach(([k,X,Y])=>{r(X,Y,460,260,'#fff',22,1);const q=PL.find(q=>q[1]===s[k]);if(q){if(s.go===q[1]){x.strokeStyle=c;x.lineWidth=9;x.beginPath();x.roundRect(X+5,Y+5,450,250,18);x.stroke()}e(q[0],X+230,Y+105,140);t(q[1]==='Twin Towers'?'Petronas Twin Towers':q[1],X+230,Y+228,42,'#1f2d47','center',900,420)}else t('?',X+230,Y+175,120,'#cfd8e4','center',900)});
+ e('🧍',600,760,120);r(500,835,200,46,'#d6293e',23);t('I am here!',600,869,32,'#fff','center',900)}},
+menu:{n:'Menu',zh:'菜單',p:'Vietnam',col:4,F:[['rest','Restaurant name','餐廳名稱','text'],['f1','Food 1','食物 1','item',FOOD,'f'],['f2','Food 2','食物 2','item',FOOD,'f'],['d1','Drink 1','飲料 1','item',DRINK,'d'],['d2','Drink 2','飲料 2','item',DRINK,'d'],['c','Color','顏色','col']],
+ ph:s=>['Can I have '+(s.f1?food(s.f1):B)+', please?'],
+ d(s,c){r(0,0,1200,900,c);r(30,30,1140,840,'#fffaf0',24);t(s.rest||'_____ Restaurant',600,135,72,c,'center',900,1040);t('MENU  ·  VIETNAM',600,190,32,'#8b7355','center',900);r(90,215,1020,4,tint(c,.5));
+ [['f1',FOOD,70,250],['f2',FOOD,615,250],['d1',DRINK,70,555],['d2',DRINK,615,555]].forEach(([k,L,X,Y])=>{r(X,Y,515,280,'#fff',22,1);const q=L.find(q=>q[1]===s[k]);if(q){e(q[0],X+125,Y+140,165);t(q[1],X+245,Y+125,46,'#1f2d47','left',900,250);t(s[k+'p']||'_____ ₫',X+245,Y+188,42,c,'left',900,250)}else t('?',X+257,Y+185,120,'#e8dfd0','center',900)})}},
+shop:{n:'Souvenir shop',zh:'紀念品店',p:'USA',col:5,F:[['shop','Shop name','商店名稱','text'],['s1','Souvenir 1','紀念品 1','item',SOUV,'s'],['s2','Souvenir 2','紀念品 2','item',SOUV,'s'],['s3','Souvenir 3','紀念品 3','item',SOUV,'s'],['c','Color','顏色','col']],
+ ph:()=>['How much is this?','I’ll take it.'],
+ d(s,c){r(0,0,1200,900,grad(tint(c,.88),tint(c,.72)));r(0,0,1200,160,c);t(s.shop||'_____ Shop',600,92,74,'#fff','center',900,1100);t('Souvenirs from the USA',600,138,30,'#ffffffd9','center');for(let i=0;i<10;i++){x.fillStyle=i%2?'#fff':tint(c,.35);x.beginPath();x.moveTo(i*120,160);x.lineTo(i*120+120,160);x.lineTo(i*120+120,205);x.arc(i*120+60,205,60,0,Math.PI);x.fill()}
+ ['s1','s2','s3'].forEach((k,i)=>{const X=50+i*375;r(X,320,350,500,'#fff',26,1);const q=SOUV.find(q=>q[1]===s[k]);if(q){e(q[0],X+175,475,190);t(q[1],X+175,650,48,'#1f2d47','center',900,320);r(X+75,695,200,90,'#ffd84d',18);t(s[k+'p']||'$ ___',X+175,760,58,'#1f2d47','center',900)}else t('?',X+175,620,150,'#dfe5ee','center',900)})}},
+lost:{n:'“Lost” poster',zh:'尋物海報',p:'Philippines',col:6,F:[['it','What did you lose?','你弄丟了什麼？','pick2',LOSTI],['wh','Where?','在哪裡？','pick2',WHERE],['c','Color','海報顏色','col']],
+ ph:s=>['Excuse me. Can you help me?','I lost my '+(s.it||B)+'.'],
+ d(s,c){r(0,0,1200,900,c);r(30,30,1140,840,'#fff',24);t('LOST!',600,215,190,c,'center',900);r(330,255,540,335,tint(c,.85),26);const q=LOSTI.find(q=>q[1]===s.it);q?e(q[0],600,425,250):t('?',600,500,220,tint(c,.45),'center',900);
+ t('I lost my '+(s.it||B)+'.',600,680,70,'#1f2d47','center',900,1040);const w=WHERE.find(q=>q[1]===s.wh);t((w?'I lost it '+w[1]+'.':'I lost it _____.'),600,775,50,'#53617c','center',700,1040)}}};
+function food(f){return{Noodles:'noodles',Sandwich:'a sandwich','Spring rolls':'spring rolls',Rice:'rice',Soup:'soup',Salad:'a salad'}[f]}
+const PR={f:['30,000 ₫','40,000 ₫','50,000 ₫','60,000 ₫'],d:['10,000 ₫','20,000 ₫','30,000 ₫','40,000 ₫'],s:['$5','$8','$10','$15','$20','$25']};
+const S={};for(const k in T)S[k]={c:COL[T[k].col]};let cur='passport',one=false;
+function draw(){x.clearRect(0,0,1200,900);T[cur].d(S[cur],S[cur].c);document.documentElement.style.setProperty('--c',S[cur].c);$('ph').innerHTML='';T[cur].ph(S[cur]).forEach(p=>{const d=document.createElement('div');d.textContent=p;$('ph').append(d)});}
+function el(h){const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+function form(){const f=$('f'),s=S[cur];f.innerHTML='';T[cur].F.forEach(([k,en,zh,ty,o,g])=>{f.append(el(`<label class="h" for="i_${k}">${en}<small>${zh}</small></label>`));
+ const pick=(L,val,cls='')=>{const w=el(`<div class="row ${cls}"></div>`);L.forEach(q=>{const b=el('<button type="button"></button>'),v=val(q);if(cls){b.style.background=q;b.setAttribute('aria-label','color')}else b.innerHTML=`<span>${q[0]}</span>${q[1]}${q[2]?'<br>'+q[2]:''}`;if(s[k]===v)b.className='on';b.onclick=()=>{s[k]=v;form();draw()};w.append(b)});f.append(w)};
+ const sel=(key,L,ph)=>{const c=el(`<select id="i_${key}"><option value="">${ph}</option></select>`);L.forEach(v=>{const a=Array.isArray(v)?v:[v,v];const O=new Option(a[1],a[0]);c.add(O)});c.value=s[key]||'';c.onchange=()=>{s[key]=c.value;if(cur==='map')form();draw()};return c};
+ if(ty==='text'){const i=el(`<input id="i_${k}" maxlength="26" autocomplete="off" autocorrect="off">`);i.value=s[k]||'';i.oninput=()=>{s[k]=i.value;draw()};f.append(i)}
+ if(ty==='sel')f.append(sel(k,o,'Choose 選一個'));if(ty==='pick')pick(o,q=>q[0]);if(ty==='pick2')pick(o,q=>q[1]);if(ty==='col')pick(COL,q=>q,'sw');
+ if(ty==='place')f.append(sel(k,o.filter(q=>!['a','b','m','g'].some(z=>z!==k&&s[z]===q[1])).map(q=>[q[1],q[0]+' '+q[1]+' '+q[2]]),'Choose 選一個'));
+ if(ty==='goto'){const L=['a','b','m','g'].map(z=>s[z]).filter(Boolean);if(!L.includes(s.go))s.go='';f.append(sel(k,L,'Choose 選一個'))}
+ if(ty==='item'){const w=el('<div class="pr"></div>');w.append(sel(k,o.map(q=>[q[1],q[0]+' '+q[1]+' '+q[2]]),'Choose 選一個'),sel(k+'p',PR[g],'Price 價格'));f.append(w)}});
+ const b=el('<button type="button" class="btn big">Save my picture<small>儲存圖片</small></button>');b.onclick=save;f.append(b)}
+function save(){cv.toBlob(async b=>{const file=new File([b],cur+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPad|iPhone|Macintosh/.test(navigator.userAgent)){try{await navigator.share({files:[file]});return}catch(er){if(er.name==='AbortError')return}}$('im').src=URL.createObjectURL(b);$('ov').style.display='flex'},'image/png')}
+$('cl').onclick=()=>$('ov').style.display='none';
+$('cp').onclick=async()=>{const s=T[cur].ph(S[cur]).join('\n');try{await navigator.clipboard.writeText(s)}catch(_){const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('cp').firstChild.textContent='Copied!';setTimeout(()=>$('cp').firstChild.textContent='Copy',1300)};
+function nav(){const n=$('nav');n.innerHTML='';n.style.display=one?'none':'flex';Object.entries(T).forEach(([k,v],i)=>{const b=el(`<button type="button">${i+1}. ${v.n} – ${v.p}</button>`);if(k===cur)b.className='on';b.onclick=()=>{cur=k;all()};n.append(b)})}
+function all(){nav();form();draw()}
+function hash(){const h=location.hash.slice(1);one=!!T[h];if(one)cur=h;all()}
+addEventListener('hashchange',hash);hash();
+Promise.all(['700 40px Nun','900 40px Nun'].map(f=>document.fonts.load(f))).then(draw).catch(()=>{});
+</script></body></html>
