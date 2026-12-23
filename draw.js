@@ -30,7 +30,7 @@ passport(s){PIC('img/changi.jpg',0,0,1600,1200,0,.5,.3);x.fillStyle='rgba(9,20,3
  R(118,52,1364,706,'#7a1f2b',26,50);R(134,66,1332,678,'#f7f3ea',18);G(740,66,60,678,'rgba(90,70,50,0)','rgba(90,70,50,.22)',1);G(800,66,60,678,'rgba(90,70,50,.22)','rgba(90,70,50,0)',1);
  x.save();x.beginPath();x.roundRect(134,66,1332,678,18);x.clip();x.strokeStyle='rgba(122,31,43,.075)';x.lineWidth=2;for(let i=0;i<34;i++){x.beginPath();for(let X=134;X<=1466;X+=14)x.lineTo(X,70+i*21+Math.sin(X/62+i*.45)*11);x.stroke()}x.restore();
  T('WORLD TOUR',176,128,34,{f:'Barlow',w:700,c:'#7a1f2b',ls:3});T('PASSPORT',760,128,34,{f:'Barlow',w:700,c:'#7a1f2b',a:'right',ls:3});L(176,146,760,146,'#7a1f2b',2);
- if(s.photo&&s.face==='photo'){R(176,176,238,300,'#fff',4);x.save();x.beginPath();x.roundRect(176,176,238,300,4);x.clip();x.imageSmoothingQuality='high';x.drawImage(s.photo,176,176,238,300);x.restore()}else{R(176,176,238,300,'#dfe7ee',4);PIC(`av/${s.face==null||s.face===''||s.face==='photo'?12:s.face}${s.gl==='Yes'?'g':''}.svg`,176,176,238,300,4)}
+ if(s.photo&&s.face==='photo'){R(176,176,238,300,'#fff',4);x.save();x.beginPath();x.roundRect(176,176,238,300,4);x.clip();x.imageSmoothingQuality='high';x.drawImage(s.photo,176,176,238,300);x.restore()}else{R(176,176,238,300,'#dfe7ee',4);PIC(avsrc(s),176,176,238,300,4)}
  x.strokeStyle='#c9bfae';x.lineWidth=1.5;x.strokeRect(176,176,238,300);
  const F=(l,v,X,Y,m=330)=>{T(l,X,Y,17,{c:'#8a7660',w:600});T(v,X,Y+34,30,{w:600,c:'#241d18',max:m})};
  F('Name',E(s.name),444,194);F('Nationality','Taiwan',444,272);F('Passport no.','WT '+(3104270+[...(s.name||'')].reduce((n,k)=>(n*31+k.charCodeAt(0))%899999,0)),444,350);const dep=D(s.date);F('Date of issue',dep?fd(add(dep,-30)):'—',444,428);
