@@ -22,6 +22,10 @@ const DRINK={coffee:['Cà phê sữa đá','Iced milk coffee','越南冰咖啡',
 const GOODS={tee:['T-shirt','T恤',[15,20,25]],cap:['Hat','帽子',[15,20,25]],mug:['Mug','馬克杯',[12,15,18]],tote:['Tote bag','帆布袋',[12,15,20]],key:['Key chain','鑰匙圈',[5,8,10]],taxi:['Toy car','玩具車',[8,10,12]]};
 const LOST={wal1:['wallet','brown wallet','棕色皮夾'],wal2:['wallet','black wallet','黑色皮夾'],phone:['phone','black phone','黑色手機'],bag:['bag','white backpack','白色後背包'],keys:['keys','set of keys','一串鑰匙']};
 
+// ID number from "class / number": 105 / 11 -> A105000011. Never one that passes the real ID check.
+const realId=v=>{const n=v.charCodeAt(0)-55,d=[...v.slice(1)].map(Number);return(Math.floor(n/10)+n%10*9+d.reduce((t,k,i)=>t+k*(8-i||1),0))%10===0};
+const classId=v=>{v=v||'';const p=v.includes('/')?v.split('/').map(q=>q.replace(/\D/g,'')):v.match(/\d+/g)||[],a=(p[0]||'').slice(0,5),b=(p[1]||'').slice(0,3),n=a+b.padStart(9-a.length,'0');return(realId('A'+n)?'B':'A')+n};
+
 const DR={
 passport(s){PIC('img/changi.jpg',0,0,1600,1200,0,.5,.3);x.fillStyle='rgba(9,20,36,.5)';x.fillRect(0,0,1600,1200);
  // class tag, outside the passport
@@ -38,15 +42,16 @@ passport(s){PIC('img/changi.jpg',0,0,1600,1200,0,.5,.3);x.fillStyle='rgba(9,20,3
  const F=(zh,en,v,X,Y,m)=>{T(zh+' '+en,X,Y,17,{c:LB,w:600,max:m});T(v,X,Y+31,28,{w:600,c:INK,max:m})},dm=d=>d?String(d.getDate()).padStart(2,'0')+' '+MO[d.getMonth()].toUpperCase()+' '+d.getFullYear():'—';
  const born=D(s.dob),iss=dep&&add(dep,-30),kid=!born||!iss||new Date(born.getFullYear()+15,born.getMonth(),born.getDate())>iss,exp=iss&&new Date(iss.getFullYear()+(kid?5:10),iss.getMonth(),iss.getDate());
  const no='WT'+(3104270+[...(s.zh||'')+(s.name||'')].reduce((n,k)=>(n*31+k.codePointAt(0))%899999,0));
+ const id=classId(s.cls);
  F('型式','Type','P',392,92,110);F('代碼','Code','TWN',520,92,130);F('護照號碼','Passport No.',no,690,92,290);
  T('姓名 Name (Surname, Given names)',392,156,17,{c:LB,w:600});T(E(s.zh),392,191,32,{w:600,c:INK,max:590});T(s.name||'',392,227,31,{w:600,c:INK,max:590});
  F('外文別名','Also known as',(s.aka||'').toUpperCase(),392,262,590);
- F('國籍','Nationality','REPUBLIC OF CHINA',392,326,300);F('身分證統一編號','Personal Id. No.','A000000000',726,326,262);
+ F('國籍','Nationality','REPUBLIC OF CHINA',392,326,300);F('身分證統一編號','Personal Id. No.',id,726,326,262);
  F('性別','Sex',s.sex||'—',392,390,110);F('出生日期','Date of birth',dm(born),520,390,180);F('出生地','Place of birth','TAIWAN',726,390,262);
- F('發照日期','Date of issue',dm(iss),392,454,200);F('效期截止日期','Date of expiry',dm(exp),392,518,250);F('發照機關','Authority','WORLD TOUR STUDIO',392,582,440);
+ F('發照日期','Date of issue',dm(iss),392,454,200);F('效期截止日期','Date of expiry',dm(exp),392,518,250);F('發照機關','Authority','MINISTRY OF WORLD TOURS',392,582,440);
  face(872,462,104,131,.42);
  const az=v=>(v||'').toUpperCase().replace(/[^A-Z]+/g,'<'),ym=d=>d?String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'):'<<<<<<',mr=v=>(v+'<'.repeat(44)).slice(0,44);
- x.save();if('letterSpacing'in x)x.letterSpacing='0px';x.font='700 32px Courier';const cw=x.measureText('<').width;x.restore();[mr('P<TWN'+az(s.sn)+(s.gn?'<<'+az(s.gn):'')),mr(no+'<TWN'+ym(born)+(s.sex||'<')+ym(exp)+'A000000000')].forEach((t,i)=>T(t,98,652+i*36,32,{f:'Courier',w:700,c:'#2a332f',ls:878/44-cw}));
+ x.save();if('letterSpacing'in x)x.letterSpacing='0px';x.font='700 32px Courier';const cw=x.measureText('<').width;x.restore();[mr('P<TWN'+az(s.sn)+(s.gn?'<<'+az(s.gn):'')),mr(no+'<TWN'+ym(born)+(s.sex||'<')+ym(exp)+id)].forEach((t,i)=>T(t,98,652+i*36,32,{f:'Courier',w:700,c:'#2a332f',ls:878/44-cw}));
  // boarding pass
  const Y=728;R(60,Y,1480,428,'#fff',22,46);x.fillStyle='#12355b';x.beginPath();x.roundRect(60,Y,1480,82,[22,22,0,0]);x.fill();
  T('WORLD TOUR AIRWAYS',100,Y+54,34,{f:'Barlow',w:700,c:'#fff',ls:2});T('BOARDING PASS',1090,Y+54,30,{f:'Barlow',w:500,c:'#c9dcf0',a:'right',ls:3});T('ECONOMY',1500,Y+54,26,{f:'Barlow',w:500,c:'#c9dcf0',a:'right',ls:2});
