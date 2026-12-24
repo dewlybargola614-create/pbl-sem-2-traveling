@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>World Tour Studio</title>
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="app.css"></head><body>
-<header><b>World Tour Studio</b><nav id="nav"></nav></header>
+<link rel="stylesheet" href="fonts.css?v=de7e17c698"><link rel="stylesheet" href="app.css?v=de7e17c698"><script>
+// Open the newest version, even if the browser saved an old copy. Never reload over a student's work: offer a button instead.
+const V='de7e17c698';let touched=false;addEventListener('input',()=>touched=true);addEventListener('click',e=>{if(e.target.closest('form'))touched=true});
+async function fresh(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const n=(await r.text()).trim(),go=()=>location.replace('?v='+n+location.hash);if(!/^\w+$/.test(n)||n===V)return;
+if(!touched&&new URLSearchParams(location.search).get('v')!==n)return go();const b=document.getElementById('nv');b.hidden=false;b.onclick=go}catch(_){}}
+fresh();addEventListener('visibilitychange',()=>document.hidden||fresh());addEventListener('pageshow',e=>e.persisted&&fresh());
+</script></head><body>
+<header><b>World Tour Studio</b><nav id="nav"></nav><button id="nv" type="button" hidden>New version: save your picture first, then tap here 有新版本，先儲存圖片再按這裡</button></header>
 <main><section class="left"><canvas id="cv" width="1600" height="1200" aria-label="Your design"></canvas>
 <div class="say"><div><small>Say it 說說看</small><p id="ph"></p></div><button id="cp" type="button">Copy 複製</button></div></section>
 <form id="f" onsubmit="return false"></form></main>
 <div id="ov"><p>Press and hold the picture, then tap “Save to Photos.”<br>長按圖片，點「儲存到照片」</p><img id="im" alt="Your finished design"><button id="cl" type="button">Close 關閉</button></div>
-<script src="names.js"></script><script src="av.js"></script><script src="draw.js"></script><script src="cam.js"></script><script src="app.js"></script></body></html>
+<script src="names.js?v=de7e17c698"></script><script src="av.js?v=de7e17c698"></script><script src="draw.js?v=de7e17c698"></script><script src="cam.js?v=de7e17c698"></script><script src="app.js?v=de7e17c698"></script></body></html>
