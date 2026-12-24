@@ -41,7 +41,7 @@ passport(s){PIC('img/changi.jpg',0,0,1600,1200,0,.5,.3);x.fillStyle='rgba(9,20,3
  face(98,152,262,330,1);x.strokeStyle='#b7c6bb';x.lineWidth=1.5;x.strokeRect(98,152,262,330);
  const F=(zh,en,v,X,Y,m)=>{T(zh+' '+en,X,Y,17,{c:LB,w:600,max:m});T(v,X,Y+31,28,{w:600,c:INK,max:m})},dm=d=>d?String(d.getDate()).padStart(2,'0')+' '+MO[d.getMonth()].toUpperCase()+' '+d.getFullYear():'—';
  const born=D(s.dob),iss=dep&&add(dep,-30),kid=!born||!iss||new Date(born.getFullYear()+15,born.getMonth(),born.getDate())>iss,exp=iss&&new Date(iss.getFullYear()+(kid?5:10),iss.getMonth(),iss.getDate());
- const no='WT'+(3104270+[...(s.zh||'')+(s.name||'')].reduce((n,k)=>(n*31+k.codePointAt(0))%899999,0));
+ const no='WT8888888'; // lucky 8s, and clearly not a real number
  const id=classId(s.cls);
  F('型式','Type','P',392,92,110);F('代碼','Code','TWN',520,92,130);F('護照號碼','Passport No.',no,690,92,290);
  T('姓名 Name (Surname, Given names)',392,156,17,{c:LB,w:600});T(E(s.zh),392,191,32,{w:600,c:INK,max:590});T(s.name||'',392,227,31,{w:600,c:INK,max:590});
