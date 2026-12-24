@@ -26,21 +26,29 @@ const DR={
 passport(s){PIC('img/changi.jpg',0,0,1600,1200,0,.5,.3);x.fillStyle='rgba(9,20,36,.5)';x.fillRect(0,0,1600,1200);
  // class tag, outside the passport
  if(s.cls){const m=s.cls.split('/').map(v=>v.trim()),t=m.length===2&&m[1]?`Class ${m[0]}  ·  No. ${m[1]}`:'Class '+s.cls;x.font='600 25px Inter,'+CH;const w=x.measureText(t).width+36;R(1482-w,6,w,40,'#fff',8);T(t,1482-w/2,35,25,{w:600,a:'center'})}
- // passport spread
- R(118,52,1364,706,'#7a1f2b',26,50);R(134,66,1332,678,'#f7f3ea',18);G(740,66,60,678,'rgba(90,70,50,0)','rgba(90,70,50,.22)',1);G(800,66,60,678,'rgba(90,70,50,.22)','rgba(90,70,50,0)',1);
- x.save();x.beginPath();x.roundRect(134,66,1332,678,18);x.clip();x.strokeStyle='rgba(122,31,43,.075)';x.lineWidth=2;for(let i=0;i<34;i++){x.beginPath();for(let X=134;X<=1466;X+=14)x.lineTo(X,70+i*21+Math.sin(X/62+i*.45)*11);x.stroke()}x.restore();
- T('WORLD TOUR',176,128,34,{f:'Barlow',w:700,c:'#7a1f2b',ls:3});T('PASSPORT',760,128,34,{f:'Barlow',w:700,c:'#7a1f2b',a:'right',ls:3});L(176,146,760,146,'#7a1f2b',2);
- if(s.photo&&s.face==='photo'){R(176,176,238,300,'#fff',4);x.save();x.beginPath();x.roundRect(176,176,238,300,4);x.clip();x.imageSmoothingQuality='high';x.drawImage(s.photo,176,176,238,300);x.restore()}else{R(176,176,238,300,'#dfe7ee',4);PIC(avsrc(s),176,176,238,300,4)}
- x.strokeStyle='#c9bfae';x.lineWidth=1.5;x.strokeRect(176,176,238,300);
- const F=(l,v,X,Y,m=330)=>{T(l,X,Y,17,{c:'#8a7660',w:600});T(v,X,Y+34,30,{w:600,c:'#241d18',max:m})};
- F('Name',E(s.name),444,194);F('Nationality','Taiwan',444,272);F('Passport no.','WT '+(3104270+[...(s.name||'')].reduce((n,k)=>(n*31+k.charCodeAt(0))%899999,0)),444,350);const dep=D(s.date);F('Date of issue',dep?fd(add(dep,-30)):'—',444,428);
- T('Signature',176,530,17,{c:'#8a7660',w:600});T(s.name||'',190,584,56,{f:'Caveat',w:700,c:'#233a7a',max:300});L(176,592,500,592,'#b8a78f',2);
- T(('WT<TWN<'+(s.name||'').toUpperCase().replace(/[^A-Z]/g,'<')+'<'.repeat(40)).slice(0,30),176,664,28,{f:'Courier',w:700,c:'#4a3d33',max:584});T(('WORLDTOUR<2027<'+'<'.repeat(40)).slice(0,30),176,704,28,{f:'Courier',w:700,c:'#4a3d33',max:584});
- T('ENTRY STAMPS',842,128,34,{f:'Barlow',w:700,c:'#7a1f2b',ls:3});L(842,146,1424,146,'#7a1f2b',2);
- if(dep){x.save();x.translate(1010,300);x.rotate(-.13);x.globalAlpha=.86;x.strokeStyle='#1f5c9a';x.lineWidth=7;x.beginPath();x.roundRect(-150,-104,300,208,26);x.stroke();x.lineWidth=2.5;x.beginPath();x.roundRect(-138,-92,276,184,18);x.stroke();T('SINGAPORE',0,-44,40,{f:'Barlow',w:700,c:'#1f5c9a',a:'center',ls:3});T(fd(dep).toUpperCase().replace(',',''),0,14,42,{f:'Courier',w:700,c:'#b3262e',a:'center',max:246});T('ARRIVAL · CHANGI',0,62,28,{f:'Barlow',w:700,c:'#1f5c9a',a:'center',ls:1});x.restore()}
- ['THAILAND','MALAYSIA','VIETNAM','USA','PHILIPPINES'].forEach((n,i)=>{const X=[1310,930,1120,1310,1310][i],Y=[236,580,580,408,580][i];x.save();x.strokeStyle='#cbbda6';x.lineWidth=2.5;x.setLineDash([7,7]);x.beginPath();x.arc(X,Y,70,0,7);x.stroke();x.restore();T(n,X,Y+7,22,{f:'Barlow',w:700,c:'#b3a289',a:'center',ls:1})});
+ // next page, with the entry stamps, tucked behind the data page
+ const dep=D(s.date),GR='#14503f',LB='#4d6b60',INK='#1d2421',page=(X,Y,W,H,c)=>{R(X-8,Y-8,W+16,H+16,GR,24,40);R(X,Y,W,H,c,16);x.save();x.beginPath();x.roundRect(X,Y,W,H,16);x.clip();x.lineWidth=1.6;for(let i=-2;i<H/15;i++){x.strokeStyle=i%2?'rgba(20,110,84,.13)':'rgba(196,110,120,.12)';x.beginPath();for(let q=X;q<=X+W;q+=12)x.lineTo(q,Y+i*15+Math.sin(q/58+i*.5)*13+Math.sin(q/21-i*.3)*4);x.stroke()}x.restore()};
+ page(900,66,632,620,'#f1f5ee');T('ENTRY STAMPS',1036,120,30,{f:'Barlow',w:700,c:GR,ls:3});L(1036,136,1500,136,GR,2);
+ if(dep){x.save();x.translate(1196,274);x.rotate(-.1);x.globalAlpha=.86;x.strokeStyle='#1f5c9a';x.lineWidth=7;x.beginPath();x.roundRect(-150,-104,300,208,26);x.stroke();x.lineWidth=2.5;x.beginPath();x.roundRect(-138,-92,276,184,18);x.stroke();T('SINGAPORE',0,-44,40,{f:'Barlow',w:700,c:'#1f5c9a',a:'center',ls:3});T(fd(dep).toUpperCase().replace(',',''),0,14,42,{f:'Courier',w:700,c:'#b3262e',a:'center',max:246});T('ARRIVAL · CHANGI',0,62,28,{f:'Barlow',w:700,c:'#1f5c9a',a:'center',ls:1});x.restore()}
+ ['THAILAND','MALAYSIA','VIETNAM','USA','PHILIPPINES'].forEach((n,i)=>{const X=[1436,1106,1270,1436,1436][i],Y=[222,570,570,396,570][i];x.save();x.strokeStyle='#a9bcb0';x.lineWidth=2.5;x.setLineDash([7,7]);x.beginPath();x.arc(X,Y,66,0,7);x.stroke();x.restore();T(n,X,Y+7,22,{f:'Barlow',w:700,c:'#8fa598',a:'center',ls:1})});
+ // data page, in the same order as a Taiwan passport
+ page(68,56,940,646,'#f6f8f2');T('TAIWAN',98,102,32,{f:'Barlow',w:700,c:GR,ls:3});T('PASSPORT  護照',98,134,24,{f:'Barlow',w:700,c:GR,ls:2});
+ const face=(X,Y,W,H,al)=>{x.save();x.globalAlpha=al;if(s.photo&&s.face==='photo'){x.beginPath();x.roundRect(X,Y,W,H,4);x.clip();x.fillStyle='#fff';x.fillRect(X,Y,W,H);x.imageSmoothingQuality='high';x.drawImage(s.photo,X,Y,W,H)}else{if(al===1)R(X,Y,W,H,'#e6edf0',4);PIC(avsrc(s),X,Y,W,H,4)}x.restore()};
+ face(98,152,262,330,1);x.strokeStyle='#b7c6bb';x.lineWidth=1.5;x.strokeRect(98,152,262,330);
+ const F=(zh,en,v,X,Y,m)=>{T(zh+' '+en,X,Y,17,{c:LB,w:600,max:m});T(v,X,Y+31,28,{w:600,c:INK,max:m})},dm=d=>d?String(d.getDate()).padStart(2,'0')+' '+MO[d.getMonth()].toUpperCase()+' '+d.getFullYear():'—';
+ const born=D(s.dob),iss=dep&&add(dep,-30),kid=!born||!iss||new Date(born.getFullYear()+15,born.getMonth(),born.getDate())>iss,exp=iss&&new Date(iss.getFullYear()+(kid?5:10),iss.getMonth(),iss.getDate());
+ const no='WT'+(3104270+[...(s.zh||'')+(s.name||'')].reduce((n,k)=>(n*31+k.codePointAt(0))%899999,0));
+ F('型式','Type','P',392,92,110);F('代碼','Code','TWN',520,92,130);F('護照號碼','Passport No.',no,690,92,290);
+ T('姓名 Name (Surname, Given names)',392,156,17,{c:LB,w:600});T(E(s.zh),392,191,32,{w:600,c:INK,max:590});T(s.name||'',392,227,31,{w:600,c:INK,max:590});
+ F('外文別名','Also known as',(s.aka||'').toUpperCase(),392,262,590);
+ F('國籍','Nationality','REPUBLIC OF CHINA',392,326,300);F('身分證統一編號','Personal Id. No.','A000000000',726,326,262);
+ F('性別','Sex',s.sex||'—',392,390,110);F('出生日期','Date of birth',dm(born),520,390,180);F('出生地','Place of birth','TAIWAN',726,390,262);
+ F('發照日期','Date of issue',dm(iss),392,454,200);F('效期截止日期','Date of expiry',dm(exp),392,518,250);F('發照機關','Authority','WORLD TOUR STUDIO',392,582,440);
+ face(872,462,104,131,.42);
+ const az=v=>(v||'').toUpperCase().replace(/[^A-Z]+/g,'<'),ym=d=>d?String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'):'<<<<<<',mr=v=>(v+'<'.repeat(44)).slice(0,44);
+ x.save();if('letterSpacing'in x)x.letterSpacing='0px';x.font='700 32px Courier';const cw=x.measureText('<').width;x.restore();[mr('P<TWN'+az(s.sn)+(s.gn?'<<'+az(s.gn):'')),mr(no+'<TWN'+ym(born)+(s.sex||'<')+ym(exp)+'A000000000')].forEach((t,i)=>T(t,98,652+i*36,32,{f:'Courier',w:700,c:'#2a332f',ls:878/44-cw}));
  // boarding pass
- const Y=716;R(60,Y,1480,428,'#fff',22,46);x.fillStyle='#12355b';x.beginPath();x.roundRect(60,Y,1480,82,[22,22,0,0]);x.fill();
+ const Y=728;R(60,Y,1480,428,'#fff',22,46);x.fillStyle='#12355b';x.beginPath();x.roundRect(60,Y,1480,82,[22,22,0,0]);x.fill();
  T('WORLD TOUR AIRWAYS',100,Y+54,34,{f:'Barlow',w:700,c:'#fff',ls:2});T('BOARDING PASS',1090,Y+54,30,{f:'Barlow',w:500,c:'#c9dcf0',a:'right',ls:3});T('ECONOMY',1500,Y+54,26,{f:'Barlow',w:500,c:'#c9dcf0',a:'right',ls:2});
  L(1130,Y+92,1130,Y+420,'#b6bfcc',3,[9,9]);x.fillStyle='#22384a';for(const k of[Y+82,Y+428]){x.beginPath();x.arc(1130,k,15,0,7);x.fill()}
  const kh=s.from==='KHH',dt=s.time||'9:10',ar=tm(dt,kh?265:280),B=(l,v,X,Yy,z=40,m=220)=>{T(l,X,Yy,19,{c:'#6b7890',w:600});T(v,X,Yy+44,z,{f:'Barlow',w:700,max:m})};

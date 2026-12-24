@@ -38,3 +38,5 @@ Portraits: Lorelei by Lisa Wischofsky (CC0), via DiceBear
 Fonts: Inter, Be Vietnam Pro, Playfair Display, Barlow Condensed, Anton, Caveat, Courier Prime (SIL Open Font License)
 
 Background removal: MediaPipe Tasks Vision and Selfie Segmenter by Google (Apache 2.0). Photos are processed on the device and are not uploaded.
+
+Name readings: [McBopomofo](https://github.com/openvanilla/McBopomofo) (MIT License), spelled with the Wade-Giles column of the [passport spelling table](https://www.boca.gov.tw/cp-2-4226-c0eff-1.html) by Taiwan's Bureau of Consular Affairs. `names.js` is made by `tools/make_names.py`.
